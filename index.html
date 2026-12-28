@@ -82,9 +82,74 @@ nav a{display:inline-block;transition:transform .2s}nav a:hover{transform:scale(
 .area:hover,.area.on,.events li:hover h3,.events li.on h3,blockquote:hover,blockquote.on{font-weight:700}
 h2{transition:transform .25s;transform-origin:left}h2:hover{transform:scale(1.04)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* --- Intro video loader --- */
+#intro-loader{
+  position:fixed;inset:0;z-index:9999;background:#171512;
+  display:grid;place-items:center;overflow:hidden;
+  opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease;
+}
+#intro-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#intro-video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.loader-shade{position:absolute;inset:0;background:rgba(0,0,0,.12);pointer-events:none}
+#skip-intro{
+  position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));
+  z-index:2;border:1px solid rgba(255,255,255,.65);border-radius:30px;
+  background:rgba(20,20,20,.42);color:#fff;padding:.55rem 1rem;
+  font:700 .9rem "Nunito Sans",sans-serif;cursor:pointer;backdrop-filter:blur(8px)
+}
+body.intro-playing{overflow:hidden}
+@media(prefers-reduced-motion:reduce){
+  #intro-loader{transition:none}
+}
+
+/* --- Mobile cover image: show the full image width without horizontal cropping --- */
+@media(max-width:640px){
+  .hero{
+    background-position:center center,center bottom,center;
+    background-size:100% 100%,100% auto,auto;
+    padding-bottom:75vw;
+  }
+}
+
+/* --- Distinct button hover colours --- */
+.hero a.btn[href="#events"]:hover{
+  background:#149bd7;border-color:#149bd7;color:#fff;
+  box-shadow:0 8px 22px rgba(20,155,215,.38);
+}
+.hero a.btn[href="#story"]:hover{
+  background:#4f9b58;border-color:#4f9b58;color:#fff;
+  box-shadow:0 8px 22px rgba(79,155,88,.35);
+}
+
+/* Keep YouTube red; give Facebook and Instagram their own brand-inspired glow. */
+a.btn[href*="facebook.com"]:hover{
+  background:#1877f2;border-color:#1877f2;color:#fff;
+  box-shadow:0 8px 22px rgba(24,119,242,.42);
+}
+a.btn[href*="instagram.com"]:hover{
+  background:linear-gradient(115deg,#feda75 0%,#fa7e1e 25%,#d62976 58%,#962fbf 78%,#4f5bd5 100%);
+  border-color:#d62976;color:#fff;
+  box-shadow:0 8px 24px rgba(214,41,118,.38),0 0 18px rgba(150,47,191,.2);
+}
+a.btn[href*="youtube.com"]:hover,
+a.btn[href*="youtu.be"]:hover{
+  background:#cf0a24;border-color:#cf0a24;color:#fff;
+  box-shadow:0 8px 22px rgba(207,10,36,.3);
+}
+
 </style>
 </head>
 <body>
+
+<div id="intro-loader" aria-label="SU-MON introduction">
+  <video id="intro-video" autoplay muted playsinline preload="auto">
+    <source src="su-mon-loader.mp4" type="video/mp4">
+  </video>
+  <div class="loader-shade"></div>
+  <button id="skip-intro" type="button" aria-label="Skip introduction">Skip intro</button>
+</div>
+
 <header><div class="wrap">
 <a href="#top"><img src="images/logo.png" alt="SU-MON home"></a>
 <nav><a href="#story">Our story</a><a href="#work">Our work</a><a href="#events">Events</a><a href="#join">Join us</a></nav>
@@ -137,6 +202,56 @@ h2{transition:transform .25s;transform-origin:left}h2:hover{transform:scale(1.04
 </main>
 <div class="stripe"></div>
 <footer><div class="wrap"><p>SU-MON NGO, in loving memory of Arup Roy Chowdhury (1973–2014)</p><p><a href="https://www.facebook.com/ngosumon" target="_blank" rel="noopener">Facebook</a> &nbsp; <a href="https://www.youtube.com/@ngosumon3766" target="_blank" rel="noopener">YouTube</a> &nbsp; <a href="https://www.instagram.com/su_mon_ngo/" target="_blank" rel="noopener">Instagram</a></p></div></footer>
+
+<script>
+/* Always start at the hero, including when a mobile browser tries to restore scroll. */
+(function(){
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  function goToHero(){
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+  goToHero();
+  window.addEventListener("pageshow", goToHero);
+  window.addEventListener("load", function(){ requestAnimationFrame(goToHero); }, {once:true});
+})();
+</script>
+<script>
+/* Play the supplied intro once, then reveal the hero. */
+(function(){
+  const loader = document.getElementById("intro-loader");
+  const video = document.getElementById("intro-video");
+  const skip = document.getElementById("skip-intro");
+  if (!loader || !video) return;
+
+  document.body.classList.add("intro-playing");
+  let finished = false;
+  let fallback;
+  function finishIntro(){
+    if (finished) return;
+    finished = true;
+    clearTimeout(fallback);
+    loader.classList.add("is-hidden");
+    document.body.classList.remove("intro-playing");
+    setTimeout(function(){ loader.remove(); }, 750);
+    window.scrollTo(0, 0);
+  }
+  video.addEventListener("ended", finishIntro, {once:true});
+  video.addEventListener("error", finishIntro, {once:true});
+  skip.addEventListener("click", finishIntro);
+  fallback = setTimeout(finishIntro, 11500);
+
+  const playPromise = video.play();
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch(finishIntro);
+  }
+})();
+</script>
+
 <script>
 // [name, date, description]. Photo for the 1st entry is images/events/01.jpg, and so on.
 const E=[
