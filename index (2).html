@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SU-MON NGO | Spreading Smiles. Gifting Goodness.</title>
+<meta name="description" content="SU-MON is a voluntary organisation in Dum Dum, founded in memory of Arup Roy Chowdhury (Sumon), working in education, health and community service.">
+<link rel="icon" href="images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf5e8;--beige:#f2e8d3;--ink:#1c1a17;--blue:#149bd7;--green:#8fbc27;--yellow:#f5c400;--orange:#e98a0c;--red:#cf0a24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--cream);color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2.2rem,6vw,4rem)}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:1rem}
+a{color:inherit}a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{width:min(1100px,100% - 2.5rem);margin:auto}
+header{position:sticky;top:0;background:var(--cream);border-bottom:1px solid #e4d8bd;z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.6rem 0}
+header img{width:130px}
+nav{display:flex;gap:1.2rem;font-weight:700;font-size:.95rem}nav a{text-decoration:none}nav a:hover{color:var(--red)}
+.stripe{height:6px;background:linear-gradient(90deg,var(--blue) 20%,var(--green) 0 40%,var(--yellow) 0 60%,var(--orange) 0 80%,var(--red) 0)}
+section{padding:4.5rem 0}
+.alt{background:var(--beige)}
+.hero{text-align:center;padding-top:3rem}
+.hero p{max-width:60ch;margin:1rem auto 1.8rem}
+.btn{display:inline-block;background:var(--ink);color:var(--cream);padding:.7rem 1.4rem;border-radius:40px;text-decoration:none;font-weight:700;margin:.3rem}
+.btn.line{background:none;color:var(--ink);border:2px solid var(--ink)}
+.cover{margin-top:2.5rem;width:100%;border-radius:14px;border:8px solid #fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:3rem;align-items:center}
+.two p{margin-bottom:1rem}
+figure img{width:min(360px,100%);margin:auto;border-radius:180px 180px 14px 14px;border-bottom:8px solid var(--orange)}
+figcaption{text-align:center;margin-top:.8rem;font-weight:700}
+.areas,.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem;margin-top:2rem}
+.area{border-top:6px solid var(--c);padding-top:.8rem}
+blockquote{border-left:6px solid var(--green);padding-left:1.2rem;font-size:1.15rem}
+.events{list-style:none}
+.events li{background:#fffdf7;border-radius:12px;overflow:hidden;border-bottom:5px solid var(--c)}
+.photo{aspect-ratio:4/3;background:var(--beige);display:grid;place-items:center;position:relative;font-size:.9rem;color:#6b6356}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.events div.text{padding:1rem 1.1rem 1.2rem}
+time{font-size:.88rem;font-weight:700;color:#6b6356}
+.events h3{font-size:1.2rem;margin:.2rem 0 .4rem}.events p{font-size:.95rem}
+footer{background:var(--ink);color:var(--cream);padding:2.5rem 0;text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* section patterns */
+.hero{background-image:radial-gradient(rgba(233,138,12,.22) 1.5px,transparent 2px);background-size:22px 22px}
+#story{background-image:repeating-linear-gradient(45deg,rgba(143,188,39,.13) 0 2px,transparent 2px 14px)}
+#work{background-image:linear-gradient(rgba(20,155,215,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(20,155,215,.11) 1px,transparent 1px);background-size:32px 32px}
+#events{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='%23cf0a24' stroke-opacity='.13' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/svg%3E")}
+#join{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='20' fill='none' stroke='%23f5c400' stroke-opacity='.3' stroke-width='1.5'%3E%3Cpath d='M0 10Q15 0 30 10T60 10'/%3E%3C/svg%3E")}
+.area,blockquote{background:var(--cream)}
+.area{padding:.8rem 1rem 1rem}
+blockquote{padding:1.2rem}
+/* fixed navbar */
+header{position:fixed;left:0;right:0;top:0;background:var(--cream);transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(251,245,232,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(28,26,23,.1)}
+header .wrap{flex-wrap:nowrap}header img{width:120px}
+nav{margin-left:auto;margin-right:.8rem}
+#dots{font-size:1.6rem;width:42px;height:42px;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+#dots:hover{background:var(--beige)}
+#menu{position:absolute;right:max(1.25rem,50% - 550px);top:100%;background:var(--cream);border-radius:12px;box-shadow:0 10px 30px rgba(28,26,23,.18);padding:.4rem;min-width:180px;max-height:75vh;overflow:auto}
+#menu a{display:block;padding:.5rem .9rem;border-radius:8px;text-decoration:none;font-weight:700}
+#menu a:hover{background:var(--beige);color:var(--red)}
+#menu[hidden]{display:none}
+@media(max-width:640px){nav{display:none}#dots{margin-left:auto}}
+.stripe:first-of-type{margin-top:72px}
+/* cover behind hero */
+.hero{min-height:calc(100vh - 78px);padding-bottom:min(48vw,480px);background:linear-gradient(180deg,var(--cream) 0,rgba(251,245,232,.93) 40%,rgba(251,245,232,.15) 72%,rgba(251,245,232,0) 88%,var(--cream) 100%),url(images/cover.jpg) center bottom/min(100%,1200px) auto no-repeat,var(--cream)}
+@media(max-width:640px){.hero{padding-bottom:75vw;background-size:100% 100%,150% auto,auto}}
+/* hover and click */
+.btn{transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.05);background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 8px 18px rgba(207,10,36,.25)}
+.btn.line{border:2px solid var(--ink)}.btn.line:hover{border-color:var(--red)}
+.btn:active{transform:scale(.96)}
+nav a{display:inline-block;transition:transform .2s}nav a:hover{transform:scale(1.12);font-weight:800}
+.area,.events li,figure img,blockquote{transition:transform .25s,box-shadow .25s;cursor:pointer}
+.area:hover,.area.on,.events li:hover,.events li.on,figure img:hover,figure img.on,blockquote:hover,blockquote.on{transform:scale(1.05);box-shadow:0 12px 28px rgba(28,26,23,.16)}
+.area:hover,.area.on,.events li:hover h3,.events li.on h3,blockquote:hover,blockquote.on{font-weight:700}
+h2{transition:transform .25s;transform-origin:left}h2:hover{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* --- Intro video loader --- */
+#intro-loader{
+  position:fixed;inset:0;z-index:9999;background:#171512;
+  display:grid;place-items:center;overflow:hidden;
+  opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease;
+}
+#intro-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#intro-video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.loader-shade{position:absolute;inset:0;background:rgba(0,0,0,.12);pointer-events:none}
+#skip-intro{
+  position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));
+  z-index:2;border:1px solid rgba(255,255,255,.65);border-radius:30px;
+  background:rgba(20,20,20,.42);color:#fff;padding:.55rem 1rem;
+  font:700 .9rem "Nunito Sans",sans-serif;cursor:pointer;backdrop-filter:blur(8px)
+}
+body.intro-playing{overflow:hidden}
+@media(prefers-reduced-motion:reduce){
+  #intro-loader{transition:none}
+}
+
+/* --- Mobile loader: show the entire video frame, with no side cropping --- */
+@media(max-width:640px){
+  #intro-video{object-fit:contain;background:#171512}
+}
+#loader-controls{
+  position:absolute;z-index:3;right:max(20px,env(safe-area-inset-right));
+  top:max(20px,env(safe-area-inset-top));display:flex;gap:10px;align-items:center
+}
+#sound-toggle{
+  width:44px;height:44px;border:1px solid rgba(255,255,255,.7);border-radius:50%;
+  display:grid;place-items:center;background:rgba(20,20,20,.48);color:#fff;
+  font-size:19px;cursor:pointer;backdrop-filter:blur(8px)
+}
+#sound-toggle:focus-visible,#skip-intro:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* --- Mobile cover image: show the full image width without horizontal cropping --- */
+@media(max-width:640px){
+  .hero{
+    background-position:center center,center bottom,center;
+    background-size:100% 100%,100% auto,auto;
+    padding-bottom:75vw;
+  }
+}
+
+/* --- Distinct button hover colours --- */
+.hero a.btn[href="#events"]:hover{
+  background:#149bd7;border-color:#149bd7;color:#fff;
+  box-shadow:0 8px 22px rgba(20,155,215,.38);
+}
+.hero a.btn[href="#story"]:hover{
+  background:#4f9b58;border-color:#4f9b58;color:#fff;
+  box-shadow:0 8px 22px rgba(79,155,88,.35);
+}
+
+/* Keep YouTube red; give Facebook and Instagram their own brand-inspired glow. */
+a.btn[href*="facebook.com"]:hover{
+  background:#1877f2;border-color:#1877f2;color:#fff;
+  box-shadow:0 8px 22px rgba(24,119,242,.42);
+}
+a.btn[href*="instagram.com"]:hover{
+  background:linear-gradient(115deg,#feda75 0%,#fa7e1e 25%,#d62976 58%,#962fbf 78%,#4f5bd5 100%);
+  border-color:#d62976;color:#fff;
+  box-shadow:0 8px 24px rgba(214,41,118,.38),0 0 18px rgba(150,47,191,.2);
+}
+a.btn[href*="youtube.com"]:hover,
+a.btn[href*="youtu.be"]:hover{
+  background:#cf0a24;border-color:#cf0a24;color:#fff;
+  box-shadow:0 8px 22px rgba(207,10,36,.3);
+}
+
+</style>
+</head>
+<body>
+
+<div id="intro-loader" aria-label="SU-MON introduction">
+  <video id="intro-video" autoplay muted playsinline preload="auto">
+    <source src="su-mon-loader.mp4" type="video/mp4">
+  </video>
+  <div class="loader-shade"></div>
+  <div id="loader-controls"><button id="sound-toggle" type="button" aria-label="Unmute video" aria-pressed="false">🔇</button></div>
+  <button id="skip-intro" type="button" aria-label="Skip introduction">Skip intro</button>
+</div>
+
+<header><div class="wrap">
+<a href="#top"><img src="images/logo.png" alt="SU-MON home"></a>
+<nav><a href="#story">Our story</a><a href="#work">Our work</a><a href="#events">Events</a><a href="#join">Join us</a></nav>
+<button id="dots" aria-label="Menu" aria-expanded="false" aria-controls="menu">⋮</button>
+<div id="menu" hidden><a href="#top">Home</a><a href="#story">Our story</a><a href="#work">Our work</a><a href="#events">Events</a><a href="#join">Join us</a><a href="https://www.youtube.com/watch?v=1flbewfP9a8" target="_blank" rel="noopener">TV report</a><a href="https://www.facebook.com/ngosumon" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@ngosumon3766" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/su_mon_ngo/" target="_blank" rel="noopener">Instagram</a></div>
+</div></header>
+<div class="stripe"></div>
+<main id="top">
+<section class="hero"><div class="wrap">
+<h1>Spreading Smiles.<br>Gifting Goodness.</h1>
+<p>SU-MON is a voluntary organisation from East Mall Road, Dum Dum, standing beside people in need through education, healthcare and community service.</p>
+<a class="btn" href="#events">See our events</a><a class="btn line" href="#story">Read our story</a>
+</div></section>
+
+<section class="alt" id="story"><div class="wrap two">
+<figure><img src="images/arup.jpg" alt="Portrait of Arup Roy Chowdhury"><figcaption>Arup Roy Chowdhury (Sumon)<br>1973–2014</figcaption></figure>
+<div>
+<h2>A good heart that lives on</h2>
+<p>Arup Roy Chowdhury, known to everyone as Sumon, was an IT professional from Dum Dum and a quiet, compassionate social worker. He helped his neighbours and reached out to people affected by Cyclone Aila in South 24 Parganas, often without even his family knowing how much he did.</p>
+<p>On 14 October 2014, he lost his life in an avalanche while trekking in Nepal. His family, friends and neighbours turned their grief into action and founded SU-MON to carry his work forward.</p>
+<p>The name joins his own with the Bengali idea of <em>su-mon</em>: a good mind, a good heart.</p>
+<a class="btn line" href="https://www.youtube.com/watch?v=1flbewfP9a8" target="_blank" rel="noopener">Watch the TV report</a>
+</div></div></section>
+
+<section id="work"><div class="wrap">
+<h2>What we do</h2>
+<div class="areas">
+<div class="area" style="--c:var(--blue)"><h3>Food and essentials</h3><p>Rice, food and daily necessities for families who need them.</p></div>
+<div class="area" style="--c:var(--red)"><h3>Healthcare</h3><p>Eye camps, support for eye operations, health check-ups and blood donation.</p></div>
+<div class="area" style="--c:var(--green)"><h3>Education and children</h3><p>Support for schools, students and child welfare.</p></div>
+<div class="area" style="--c:var(--orange)"><h3>Clothing and relief</h3><p>Clothes and relief material for vulnerable and disaster-hit communities.</p></div>
+<div class="area" style="--c:var(--yellow)"><h3>Environment</h3><p>Cotton bags and awareness drives to cut plastic use.</p></div>
+<div class="area" style="--c:var(--ink)"><h3>Senior citizens</h3><p>Visits, care and companionship at old age homes.</p></div>
+</div></div></section>
+
+<section class="alt" id="events"><div class="wrap">
+<h2>Our journey, 2016–2026</h2>
+<p>A decade of camps, visits, relief work and celebrations.</p>
+<ul class="events" id="list"></ul>
+</div></section>
+
+<section id="join"><div class="wrap two">
+<blockquote>Sumon-da helped quietly and asked for nothing. SU-MON works in that same spirit, all year round.</blockquote>
+<div>
+<h2>Join hands with us</h2>
+<p>Volunteer at a camp, help with a distribution drive, or support our work.</p>
+<p><strong>Address:</strong> East Mall Road, Dum Dum, Kolkata 700080<br><strong>Phone:</strong> <a href="tel:+919432208717">94322 08717</a>, <a href="tel:+919875698493">98756 98493</a></p>
+<p><a class="btn line" href="https://www.facebook.com/ngosumon" target="_blank" rel="noopener">Facebook</a> <a class="btn line" href="https://www.youtube.com/@ngosumon3766" target="_blank" rel="noopener">YouTube</a> <a class="btn line" href="https://www.instagram.com/su_mon_ngo/" target="_blank" rel="noopener">Instagram</a></p>
+</div></div></section>
+</main>
+<div class="stripe"></div>
+<footer><div class="wrap"><p>SU-MON NGO, in loving memory of Arup Roy Chowdhury (1973–2014)</p><p><a href="https://www.facebook.com/ngosumon" target="_blank" rel="noopener">Facebook</a> &nbsp; <a href="https://www.youtube.com/@ngosumon3766" target="_blank" rel="noopener">YouTube</a> &nbsp; <a href="https://www.instagram.com/su_mon_ngo/" target="_blank" rel="noopener">Instagram</a></p></div></footer>
+
+<script>
+/* Always start at the hero, including when a mobile browser tries to restore scroll. */
+(function(){
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  function goToHero(){
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+  goToHero();
+  window.addEventListener("pageshow", goToHero);
+  window.addEventListener("load", function(){ requestAnimationFrame(goToHero); }, {once:true});
+})();
+</script>
+<script>
+/* Play the 7-second intro once; sound can be toggled by the visitor. */
+(function(){
+  const loader = document.getElementById("intro-loader");
+  const video = document.getElementById("intro-video");
+  const skip = document.getElementById("skip-intro");
+  const sound = document.getElementById("sound-toggle");
+  if (!loader || !video) return;
+
+  document.body.classList.add("intro-playing");
+  let finished = false;
+  let fallback;
+  function updateSoundButton(){
+    const muted = video.muted || video.volume === 0;
+    sound.textContent = muted ? "🔇" : "🔊";
+    sound.setAttribute("aria-label", muted ? "Unmute video" : "Mute video");
+    sound.setAttribute("aria-pressed", String(!muted));
+  }
+  function finishIntro(){
+    if (finished) return;
+    finished = true;
+    clearTimeout(fallback);
+    video.pause();
+    loader.classList.add("is-hidden");
+    document.body.classList.remove("intro-playing");
+    setTimeout(function(){ loader.remove(); }, 750);
+    window.scrollTo(0, 0);
+  }
+
+  // Muted autoplay is supported more consistently on mobile browsers.
+  video.muted = true;
+  video.volume = 1;
+  updateSoundButton();
+
+  sound.addEventListener("click", function(){
+    video.muted = !video.muted;
+    updateSoundButton();
+    if (!video.paused) return;
+    const p = video.play();
+    if (p && p.catch) p.catch(function(){ video.muted = true; updateSoundButton(); });
+  });
+  video.addEventListener("ended", finishIntro, {once:true});
+  video.addEventListener("error", finishIntro, {once:true});
+  skip.addEventListener("click", finishIntro);
+  fallback = setTimeout(finishIntro, 8200);
+
+  const playPromise = video.play();
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch(function(){ finishIntro(); });
+  }
+})();</script>
+
+<script>
+// [name, date, description]. Photo for the 1st entry is images/events/01.jpg, and so on.
+const E=[
+["Inauguration of SU-MON","2016","The formal start of our journey in social welfare and community development."],
+["Ashroy old age home visit","29 May 2017","Time spent with elderly residents, offering care and companionship."],
+["Eye Operation Fund","24 June 2017","Financial support for eye treatment and operations."],
+["100 bag distribution","7 March 2018","Essential School Bags for underprivileged students."],
+["Cotton bag distribution","9 September 2018","Reusable bags to encourage people to use less plastic."],
+["Eye check-up camp","20 January 2019","Basic eye examinations and eye care awareness."],
+["Bharat Sevashram Sangha visit","29 September 2019","Social outreach and charitable activities with the Sangha."],
+["Ashiyana Happy Home visit","14 October 2019","Interaction with and support for residents of the care home."],
+["Pranavananda Mission visit","17 November 2019","Community engagement and charitable activities at the ashram."],
+["Banner awareness campaign","15 Dec 2019","Banners and messages on important social issues."],
+["Madhabpur F.P. School programme","12 January 2020","School outreach and educational support for students."],
+["Financial assistance programme","25 March 2020","Help for individuals and families in need."],
+["Labour Day programme","6 Sept 2020","Recognising workers and their contribution to society."],
+["Nagendranath Sishu Siksha Kendra","16 February 2020","Educational outreach for children and the local learning community."],
+["Jaydevpur school programme","8 March 2020","A school-based initiative supporting students."],
+["Amphan relief, Basirhat","6 June 2020","Relief for people affected by Cyclone Amphan."],
+["Jaynagar rural relief","15 July 2020","Relief materials for rural communities."],
+["Khitibala relief programme","15 July 2020","Essential supplies and assistance for people in need."],
+["Four years of SU-MON","2020","Celebrating four years of service."],
+["Clothes distribution, Basirhat","27 Dec 2020","Clothing for underprivileged families."],
+["Mosquito net distribution","14 February 2021","Protection against mosquito-borne diseases."],
+["Sonatikari Swabalambi","10 April 2022","Provided Bags, Bottles, Sports equipment to School Students."],
+["New dress distribution","11 October 2023","New clothes for children and families."],
+["Gopalballavpur programme","10 Nov 2024","Community outreach and welfare with local residents."],
+["Sewing Training Center","13 July 2025","Sewing Machine Training Center started."],
+["Blood donation and medical aid","13 July 2025","Meeting medical needs in the community."],
+["Grinding & Sewing Machine","16 August 2026","Distribution of Sewing and grinding Machines for Learning and Income."],
+["Nirhara Old Age Home","30 August 2026","Helping Old People of Nirhara with blankets and other essentials."],
+["Old clothes distribution","11 October 2026","A special old clothes distribution drive continuing our community service."]
+];
+// tries .jpg, then .png, then .jpeg
+function nextExt(img){const x=["jpg","png","jpeg"],n=x.indexOf(img.src.split(".").pop())+1;
+if(n<x.length)img.src=img.src.replace(/\w+$/,x[n]);else img.remove()}
+const C=["blue","green","yellow","orange","red"];
+document.getElementById("list").innerHTML=E.map(([n,d,t],i)=>`<li style="--c:var(--${C[i%5]})">
+<div class="photo">Photo coming soon<img src="images/events/${String(i+1).padStart(2,"0")}.jpg" alt="${n}" loading="lazy" onerror="nextExt(this)"></div>
+<div class="text"><time>${d||"Date to be confirmed"}</time><h3>${n}</h3><p>${t}</p></div></li>`).join("");
+const hd=document.querySelector("header"),dots=document.getElementById("dots"),menu=document.getElementById("menu");
+const setMenu=o=>{menu.hidden=!o;dots.setAttribute("aria-expanded",o)};
+addEventListener("scroll",()=>hd.classList.toggle("scrolled",scrollY>10),{passive:true});
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+document.addEventListener("click",e=>{
+setMenu(e.target===dots&&menu.hidden);
+const c=e.target.closest(".area,.events li,figure img,blockquote");
+document.querySelectorAll(".on").forEach(x=>x!==c&&x.classList.remove("on"));
+if(c)c.classList.toggle("on");
+});
+</script>
+</body>
+</html>
